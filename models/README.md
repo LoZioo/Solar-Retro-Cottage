@@ -10,6 +10,10 @@ Each tablet has its own model and section.
 |---|---|---|
 | Miia MT-700A | `miia.scad` | [Miia MT-700A](#miia-mt-700a) |
 
+## Design Rules
+
+Walls are 2 mm thick in every case, including the front face and the wall plate.
+
 ## Files
 
 Every file of a tablet starts with its short name, such as `miia`. The logo in `logo.svg` is shared.
