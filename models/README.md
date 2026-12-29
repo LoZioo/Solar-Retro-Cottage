@@ -16,7 +16,7 @@ Walls are 2 mm thick in every case, including the front face and the wall plate.
 
 ## Files
 
-Every file of a tablet starts with its short name, such as `miia`. The logo in `logo.svg` is shared.
+Every file of a tablet starts with its short name, such as `miia`.
 
 | File | Content |
 |---|---|
@@ -74,7 +74,7 @@ Remove the frame and lay it over the tablet to check the screen window and the c
 
 ## Miia MT-700A
 
-This case holds the tablet on a wall in landscape, with the logo side up front and the ports on the right. It has not been test printed yet.
+This case holds the tablet on a wall in landscape, with the ports on the right. It has been printed and fits the tablet.
 
 ### Test Checks
 

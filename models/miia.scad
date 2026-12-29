@@ -43,13 +43,10 @@ wall_screw_head = 8.5;
 button_w = 6;
 button_h = 4;
 button_flange = 10;
-button_proud = 2;
+button_proud = 2.4;
 button_travel = 1.6;
 power_surface = 0.44;
-
-logo_h = 24;
-logo_depth = 0.64;
-logo_grow = 0.2;
+button_gap = 0.66;
 
 test_bezel = 0.64;
 test_rim = 2;
@@ -70,7 +67,7 @@ tab_wide = 14;
 tab_deep = 6;
 screw_z = -(tab_t + 0.5 + depth) / 2;
 
-button_tip = tab_w + power_surface + 0.3;
+button_tip = tab_w + power_surface + button_gap;
 button_end = x1 + wall + button_proud;
 guide_x1 = x1 - 2 - button_travel;
 guide_x0 = guide_x1 - 3;
@@ -97,25 +94,15 @@ module right_slot(top, z, width, height) {
 
 module power_button() {
 	linear_extrude(button_h)
-		union() {
-			translate([button_tip, -button_w / 2])
-				square([button_end - button_tip, button_w]);
-			translate([x1 - 2, -button_flange / 2])
-				square([2, button_flange]);
-		}
+		translate([button_tip, -button_w / 2])
+			square([button_end - button_tip, button_w]);
+	box(button_tip, -button_w / 2, 0, x1, button_w / 2, power_z + button_h / 2 - 0.1);
+	box(x1 - 2, -button_flange / 2, 0, x1, button_flange / 2, power_z + button_h / 2 - 0.1);
 }
 
 module placed_button() {
 	translate([0, from_top(power_top), -power_z - button_h / 2])
 		power_button();
-}
-
-module logo() {
-	translate([(screen_left + screen_w + 0.5 + bezel + x1 + wall) / 2, (screen_y0 + screen_y1) / 2, bezel - logo_depth])
-		linear_extrude(logo_depth + 1)
-			offset(delta = logo_grow)
-				resize([0, logo_h], auto = true)
-					import("logo.svg", center = true);
 }
 
 module front_part() {
@@ -133,8 +120,6 @@ module front_part() {
 			box(screen_left - 0.5 - bezel, screen_y0 - 0.5 - bezel, bezel - eps,
 				screen_left + screen_w + 0.5 + bezel, screen_y1 + 0.5 + bezel, bezel + eps);
 		}
-
-		logo();
 
 		translate([tab_w - camera_right, from_top(camera_top), -1])
 			cylinder(d = 6, h = bezel + 2);
@@ -264,9 +249,6 @@ module test_part() {
 			box(x1 - eps, from_top(60), -10.6, x1 + wall, from_top(22), 0);
 		}
 	}
-
-	box(guide_x0, from_top(power_top) - button_w / 2, -power_z + button_h / 2 + 0.3,
-		guide_x1, from_top(power_top) + button_w / 2, eps);
 }
 
 module tablet() {
@@ -301,7 +283,7 @@ else {
 	back_z = exploded ? depth + plate : 0;
 	tablet_z = exploded ? back_z - power_z + button_h / 2 + spacing + tab_t : 0;
 	button_z = exploded ? tablet_z + plug_d / 2 - dc_z + spacing + power_z + button_h / 2 : 0;
-	front_z = exploded ? button_z - power_z + button_h / 2 + spacing + depth + plate : 0;
+	front_z = exploded ? button_z + spacing + depth + plate : 0;
 
 	translate([0, 0, front_z])
 		color("#e8e2d8")
