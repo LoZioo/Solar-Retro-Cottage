@@ -110,6 +110,13 @@
 	var name = holiday(new Date());
 	var i;
 
+	// A holiday also begins or ends while the page stays open.
+	window.setInterval(function () {
+		if (holiday(new Date()) !== name) {
+			window.Dashboard.reloadWhenReachable();
+		}
+	}, 60000);
+
 	if (!name) {
 		return;
 	}

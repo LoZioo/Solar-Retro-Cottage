@@ -129,7 +129,7 @@ python tools/serve.py
 
 Use `--port` to change the port. Prefer this server to VS Code Live Server on the tablet: the reload script that Live Server adds to the page keeps the tablet CPU busy.
 
-The page reloads by itself after its files change on the server, usually within two minutes. It asks for the date of one file every two seconds, so any HTTP server that sends `Last-Modified` or `ETag` works.
+The page reloads by itself after its files change on the server, usually within two minutes, and when a season or a holiday begins or ends. It asks for the date of one file every two seconds, so any HTTP server that sends `Last-Modified` or `ETag` works.
 
 ## Tablet compatibility
 
@@ -139,7 +139,7 @@ On other tablets, check that `screencap` returns RGBA pixels and the ADB shell i
 
 ## System bar button
 
-On a recent tablet use Chrome: the dashboard button turns full screen on and off, which also hides the system bar. It was tested with Chrome 101 on a Nexus 7 with Android 7.1.2. A reload of the page leaves full screen, so press the button again.
+On a recent tablet use Chrome: the dashboard button turns full screen on and off, which also hides the system bar. It was tested with Chrome 101 on a Nexus 7 with Android 7.1.2. The dashboard then runs in a frame (`frame.html`), so it stays in full screen when it reloads by itself or with the refresh button. A reload made with the browser's own controls leaves full screen.
 
 The stock browser of Android 4.2 has no full screen, so there the button relies on a small script on the tablet. See [navbar-hider](tools/navbar-hider/README.md) to install it.
 

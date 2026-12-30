@@ -51,7 +51,23 @@
 		return (number < 10 ? "0" : "") + number;
 	}
 
+	// Load the page again, but only while the server answers: the browser would stop at
+	// an error page. For callers that try again later.
+	function reloadWhenReachable() {
+		var request = new XMLHttpRequest();
+
+		request.onreadystatechange = function () {
+			if (request.readyState === 4 && request.status === 200) {
+				window.location.reload(true);
+			}
+		};
+		// The query keeps the browser from answering with its own copy.
+		request.open("HEAD", window.location.href.split(/[?#]/)[0] + "?check=" + new Date().getTime(), true);
+		request.send();
+	}
+
 	window.Dashboard = {
+		reloadWhenReachable: reloadWhenReachable,
 		config: config,
 		entities: entities,
 		byId: byId,

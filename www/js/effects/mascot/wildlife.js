@@ -23,7 +23,7 @@
 	var TICK_MS = 500;
 	// An hour of snails after the last drop.
 	var WET_MS = 3600000;
-	var OWL = { x: 682, y: 288 };
+	var OWL = { x: 746, y: 288 };
 	var FROG = { x: 556, y: 382 };
 	var NEST = { x: 100, y: 278 };
 	var MAILBOX = { x: 736, y: 428 };

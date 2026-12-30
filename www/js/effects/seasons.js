@@ -50,7 +50,7 @@
 	// It is not autumn yet when the page stays open over the end of summer.
 	function refresh() {
 		if (NAMES[new Date().getMonth()] !== season) {
-			window.location.reload();
+			window.Dashboard.reloadWhenReachable();
 			return;
 		}
 		decorate();

@@ -194,12 +194,22 @@
 	}, false);
 
 	// Full screen hides the system bar where the browser allows a page to ask for it.
-	var page = document.documentElement;
+	// The screen is that of the page around the frame, see frame.js. Another site that
+	// embeds the dashboard does not give its page away.
+	var screenDocument = document;
+
+	try {
+		screenDocument = window.top.document || document;
+	} catch (error) {
+		// Keep to this page.
+	}
+
+	var page = screenDocument.documentElement;
 	var enter = page.requestFullscreen || page.webkitRequestFullscreen;
-	var leave = document.exitFullscreen || document.webkitExitFullscreen;
+	var leave = screenDocument.exitFullscreen || screenDocument.webkitExitFullscreen;
 
 	// Also chooses the icon and the name of the button.
-	dashboard.canFullscreen = !!(enter && leave && (document.fullscreenEnabled || document.webkitFullscreenEnabled));
+	dashboard.canFullscreen = !!(enter && leave && (screenDocument.fullscreenEnabled || screenDocument.webkitFullscreenEnabled));
 
 	// Return false where the browser cannot do it.
 	function toggleFullscreen() {
@@ -207,8 +217,8 @@
 			return false;
 		}
 
-		if (document.fullscreenElement || document.webkitFullscreenElement) {
-			leave.call(document);
+		if (screenDocument.fullscreenElement || screenDocument.webkitFullscreenElement) {
+			leave.call(screenDocument);
 		} else {
 			enter.call(page);
 		}
