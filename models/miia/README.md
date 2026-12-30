@@ -1,37 +1,29 @@
-# Tablet Wall Cases
+# Miia MT-700A Wall Case
 
-This folder holds the 3D models of the wall cases for the dashboard tablets.
-
-## Tablets
-
-Each tablet has its own model and section.
-
-| Tablet | Model | Section |
-|---|---|---|
-| Miia MT-700A | `miia.scad` | [Miia MT-700A](#miia-mt-700a) |
+This case holds the tablet on a wall in landscape, with the ports on the right. It has been printed and fits the tablet.
 
 ## Design Rules
 
-Walls are 2 mm thick in every case, including the front face and the wall plate.
+Walls are 2 mm thick, including the front face and the wall plate.
 
 ## Files
 
-Every file of a tablet starts with its short name, such as `miia`.
+This folder holds the files below.
 
 | File | Content |
 |---|---|
-| `<tablet>.scad` | OpenSCAD source of every part |
-| `<tablet>-test.stl` | Thin frame to check the measurements |
-| `<tablet>-front.stl` | Front frame |
-| `<tablet>-back.stl` | Wall plate |
-| `<tablet>-button.stl` | Plunger for a tablet button, if needed |
+| `model.scad` | OpenSCAD source of every part |
+| `miia-test.stl` | Thin frame to check the measurements |
+| `miia-front.stl` | Front frame |
+| `miia-back.stl` | Wall plate |
+| `miia-button.stl` | Plunger for the power button |
 
 ## Export
 
 The STL files do not update on their own. After changing a model, export each part again from this folder. The values of `part` are `test`, `button`, `front`, and `back`:
 
 ```bash
-openscad -D 'part="front"' -o miia-front.stl miia.scad
+openscad -D 'part="front"' -o miia-front.stl model.scad
 ```
 
 ## Print Settings
@@ -65,22 +57,11 @@ Print the test frame and the button first. Let the bed cool, then place the tabl
 
 Remove the frame and lay it over the tablet to check the screen window and the camera hole. The frame is very thin, so handle it with care.
 
-## Adding a Tablet
-
-1. Measure the tablet: body, thickness, screen margins, ports, buttons, camera, and power plug.
-2. Copy an existing model to `<tablet>.scad` and set its parameters. Check the features that depend on the shape of the tablet.
-3. Print the test frame and correct the measurements.
-4. Export the parts, add a row to the tablet table, and add a section for the tablet.
-
-## Miia MT-700A
-
-This case holds the tablet on a wall in landscape, with the ports on the right. It has been printed and fits the tablet.
-
-### Test Checks
+## Test Checks
 
 With `miia-test.stl` and `miia-button.stl`, check the outline, the corners, the ports, the plug, the power button, the screen window, and the camera hole.
 
-### Hardware
+## Hardware
 
 The case needs the parts below.
 
@@ -93,7 +74,7 @@ The case needs the parts below.
 
 Choose wall plugs that suit the wall. Drywall needs its own type.
 
-### Assembly
+## Assembly
 
 1. Push the inserts into the four blocks of the wall plate, from the outer side, with a soldering iron.
 2. Fix the wall plate to the wall. The holes are 147 mm apart horizontally and 72.5 mm vertically.
