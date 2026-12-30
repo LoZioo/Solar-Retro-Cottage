@@ -7,7 +7,7 @@ tab_t = 12.1;
 side_h = 7.76;
 
 screen_w = 152.92;
-screen_h = 87.16;
+screen_h = 85.66;
 screen_left = 19.5;
 screen_top = 15.3;
 
