@@ -16,6 +16,7 @@
 	var TEXTS = {
 		en: {
 			systemBar: "System bar",
+			fullscreen: "Full screen",
 			offline: "No connection",
 			lastData: "data from",
 			noToken: "Token missing: press refresh",
@@ -65,6 +66,7 @@
 		},
 		it: {
 			systemBar: "Barra di sistema",
+			fullscreen: "Schermo intero",
 			offline: "Nessuna connessione",
 			lastData: "dati delle",
 			noToken: "Manca il token: premi aggiorna",

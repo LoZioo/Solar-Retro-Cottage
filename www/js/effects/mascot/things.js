@@ -161,6 +161,10 @@
 		var clouds = stage.parentNode.querySelectorAll(".cloud");
 		var origin = stage.getBoundingClientRect();
 		var snow = byId("sky").getAttribute("data-effect") === "snow";
+		// A larger screen scales the page up.
+		var scale = window.Dashboard.scale || 1;
+		var width;
+		var height;
 		var box;
 		var left;
 		var top;
@@ -169,12 +173,14 @@
 
 		for (i = 0; i < clouds.length; i++) {
 			box = clouds[i].getBoundingClientRect();
-			left = box.left - origin.left;
-			top = box.top - origin.top;
-			if (box.width && x > left && x < left + box.width && y > top && y < top + box.height) {
+			left = (box.left - origin.left) / scale;
+			top = (box.top - origin.top) / scale;
+			width = box.width / scale;
+			height = box.height / scale;
+			if (width && x > left && x < left + width && y > top && y < top + height) {
 				if (ready("cloud", 2)) {
 					for (j = 0; j < 14; j++) {
-						spawn(snow ? "bit" : "drop", left + between(8, Math.round(box.width) - 8), top + box.height - between(0, 30),
+						spawn(snow ? "bit" : "drop", left + between(8, Math.round(width) - 8), top + height - between(0, 30),
 							0, snow ? 3 : 9, 0, 999, between(8, 20));
 					}
 				}

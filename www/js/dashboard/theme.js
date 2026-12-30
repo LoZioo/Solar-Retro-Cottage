@@ -120,6 +120,7 @@
 		var icons = ["solar", "load", "grid", "navbar", "refresh", "settings"];
 		var next;
 		var dark;
+		var name;
 		var i;
 
 		endForcedTheme();
@@ -137,7 +138,9 @@
 		byId("house").src = "images/scene/house" + (dark ? "-night" : "") + ".svg";
 
 		for (i = 0; i < icons.length; i++) {
-			byId("icon-" + icons[i]).src = "images/icons/" + icons[i] + (dark ? "-night" : "") + ".svg";
+			// The system bar button shows what it does in this browser.
+			name = icons[i] === "navbar" && dashboard.canFullscreen ? "fullscreen" : icons[i];
+			byId("icon-" + icons[i]).src = "images/icons/" + name + (dark ? "-night" : "") + ".svg";
 		}
 	}
 

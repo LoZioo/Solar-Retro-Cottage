@@ -142,7 +142,7 @@
 		byId("language-flag").src = language === "it" ? "images/flags/it.svg" : "images/flags/gb.svg";
 		byId("language-button").setAttribute("aria-label", language === "it" ? "English" : "Italiano");
 
-		byId("navbar-button").setAttribute("aria-label", dashboard.text("systemBar"));
+		byId("navbar-button").setAttribute("aria-label", dashboard.text(dashboard.canFullscreen ? "fullscreen" : "systemBar"));
 		byId("refresh-button").setAttribute("aria-label", dashboard.text("refresh"));
 		byId("settings-button").setAttribute("aria-label", dashboard.text("settings"));
 		byId("settings-close").setAttribute("aria-label", dashboard.text("close"));
@@ -154,15 +154,75 @@
 
 	dashboard.translate = translate;
 
+	// The layout is the one of the minimum target, 800 x 480. A larger screen shows it
+	// scaled up; on the target itself nothing changes.
+	function fitScreen() {
+		var page = document.querySelector(".dashboard");
+		var scale = Math.min(window.innerWidth / 800, window.innerHeight / 480);
+		var backdrop;
+
+		if (scale <= 1) {
+			if (dashboard.scale > 1) {
+				page.removeAttribute("style");
+			}
+			dashboard.scale = 1;
+			return;
+		}
+
+		dashboard.scale = scale;
+		page.style.position = "absolute";
+		page.style.top = "0";
+		page.style.left = (window.innerWidth - 800 * scale) / 2 + "px";
+		page.style.margin = "0";
+		page.style.height = window.innerHeight / scale + "px";
+		page.style.webkitTransformOrigin = page.style.transformOrigin = "0 0";
+		page.style.webkitTransform = page.style.transform = "scale(" + scale + ")";
+
+		// A taller screen leaves a strip above and below the background: fill it with
+		// the same picture, enlarged to cover it.
+		backdrop = "url(\"" + byId("background").src + "\")";
+		if (page.style.backgroundImage !== backdrop) {
+			page.style.backgroundImage = backdrop;
+			page.style.backgroundSize = "cover";
+			page.style.backgroundPosition = "center";
+		}
+	}
+
 	byId("language-button").addEventListener("click", function () {
 		dashboard.switchLanguage();
 		translate();
 	}, false);
 
-	// The browser cannot control the system bar: tools/navbar-hider/navbar-hider.sh reads this
-	// message on the tablet and hides or shows the bar.
+	// Full screen hides the system bar where the browser allows a page to ask for it.
+	var page = document.documentElement;
+	var enter = page.requestFullscreen || page.webkitRequestFullscreen;
+	var leave = document.exitFullscreen || document.webkitExitFullscreen;
+
+	// Also chooses the icon and the name of the button.
+	dashboard.canFullscreen = !!(enter && leave && (document.fullscreenEnabled || document.webkitFullscreenEnabled));
+
+	// Return false where the browser cannot do it.
+	function toggleFullscreen() {
+		if (!dashboard.canFullscreen) {
+			return false;
+		}
+
+		if (document.fullscreenElement || document.webkitFullscreenElement) {
+			leave.call(document);
+		} else {
+			enter.call(page);
+		}
+
+		return true;
+	}
+
+	// Older browsers cannot do it, such as the stock one of Android 4.2: there
+	// tools/navbar-hider/navbar-hider.sh reads this message on the tablet and hides or
+	// shows the bar.
 	byId("navbar-button").addEventListener("click", function () {
-		console.log("NAVBAR_HIDE");
+		if (!toggleFullscreen()) {
+			console.log("NAVBAR_HIDE");
+		}
 	}, false);
 
 	byId("refresh-button").addEventListener("click", function () {
@@ -171,10 +231,19 @@
 
 	tick();
 	translate();
-	// The page height changes when the system bar is shown or hidden.
-	window.addEventListener("resize", dashboard.layoutLinks, false);
+	// The page size changes when the system bar is shown or hidden.
+	window.addEventListener("resize", function () {
+		fitScreen();
+		dashboard.layoutLinks();
+	}, false);
 
-	window.setInterval(tick, 1000);
+	fitScreen();
+	dashboard.layoutLinks();
+	window.setInterval(function () {
+		tick();
+		// The background changes with the time of day and the weather.
+		fitScreen();
+	}, 1000);
 	// The images of the theme, requested above, are loaded by now.
 	window.addEventListener("load", function () {
 		document.documentElement.className = "";

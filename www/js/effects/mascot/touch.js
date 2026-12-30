@@ -101,8 +101,9 @@
 		}
 
 		box = stage.getBoundingClientRect();
-		x = event.clientX - box.left;
-		y = event.clientY - box.top;
+		// A larger screen scales the page up.
+		x = (event.clientX - box.left) / (window.Dashboard.scale || 1);
+		y = (event.clientY - box.top) / (window.Dashboard.scale || 1);
 
 		if (onMascot(x, y)) {
 			// An offended mascot does not answer.

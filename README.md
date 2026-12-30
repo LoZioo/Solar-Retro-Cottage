@@ -133,13 +133,15 @@ The page reloads by itself after its files change on the server, usually within 
 
 ## Tablet compatibility
 
-The viewer targets Android versions before 4.4. On the Miia MT-700A, the screen is 800 × 480 pixels in landscape. With the system bar visible, Android gives apps 800 × 432 pixels in landscape and 480 × 752 pixels in portrait. Measure the actual page area in the stock browser before setting the dashboard layout.
+The viewer targets Android versions before 4.4. On the Miia MT-700A, the screen is 800 × 480 pixels in landscape. With the system bar visible, Android gives apps 800 × 432 pixels in landscape and 480 × 752 pixels in portrait. Measure the actual page area in the stock browser before setting the dashboard layout. This 800 × 480 layout is the base for every device: a larger screen shows it scaled up.
 
 On other tablets, check that `screencap` returns RGBA pixels and the ADB shell inserts two carriage returns before each line feed. The viewer relies on both behaviors.
 
 ## System bar button
 
-The stock browser cannot hide the Android system bar, so the dashboard button relies on a small script on the tablet. See [navbar-hider](tools/navbar-hider/README.md) to install it.
+On a recent tablet use Chrome: the dashboard button turns full screen on and off, which also hides the system bar. It was tested with Chrome 101 on a Nexus 7 with Android 7.1.2. A reload of the page leaves full screen, so press the button again.
+
+The stock browser of Android 4.2 has no full screen, so there the button relies on a small script on the tablet. See [navbar-hider](tools/navbar-hider/README.md) to install it.
 
 ## Battery charge
 
