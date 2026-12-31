@@ -211,6 +211,16 @@
 	// Also chooses the icon and the name of the button.
 	dashboard.canFullscreen = !!(enter && leave && (screenDocument.fullscreenEnabled || screenDocument.webkitFullscreenEnabled));
 
+	// Opened from the home screen the app is already full screen, and the button could
+	// not leave it.
+	if (dashboard.canFullscreen && window.matchMedia &&
+		window.matchMedia("(display-mode: fullscreen)").matches &&
+		!(screenDocument.fullscreenElement || screenDocument.webkitFullscreenElement)) {
+		byId("navbar-button").style.display = "none";
+		// The other buttons move down into its place.
+		document.querySelector(".actions").className += " two-buttons";
+	}
+
 	// Return false where the browser cannot do it.
 	function toggleFullscreen() {
 		if (!dashboard.canFullscreen) {

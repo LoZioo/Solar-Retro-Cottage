@@ -1,0 +1,222 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+	<!-- Source of icon-192.png and icon-512.png, built from the graphics of the dashboard. -->
+	<clipPath id="tile"><rect width="512" height="512" rx="96"/></clipPath>
+	<g clip-path="url(#tile)">
+		<g transform="scale(1.361702) translate(-216 -57)">
+			<!-- Sky and lawn. -->
+			<svg x="0" y="0" width="800" height="480" viewBox="0 0 800 480">
+				<defs>
+					<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+						<stop offset="0" stop-color="#bfe3fb"/>
+						<stop offset="1" stop-color="#f4fbff"/>
+					</linearGradient>
+					<linearGradient id="lawn" x1="0" y1="0" x2="0" y2="1">
+						<stop offset="0" stop-color="#bfe3b4"/>
+						<stop offset="1" stop-color="#dcf0d3"/>
+					</linearGradient>
+				</defs>
+
+				<!-- Sky -->
+				<path fill="url(#sky)" d="M0 0 H800 V480 H0 Z"/>
+
+				<!-- Hills -->
+				<path fill="#d9efd8" d="M0 318 Q90 262 200 306 Q300 344 400 312 Q540 258 660 300 Q740 326 800 292 V380 H0 Z"/>
+				<path fill="#cae8c6" d="M0 348 Q120 312 250 346 Q380 376 520 342 Q660 310 800 346 V380 H0 Z"/>
+
+				<!-- Lawn, the house stands on its top edge -->
+				<path fill="url(#lawn)" d="M0 366 H800 V480 H0 Z"/>
+				<path fill="none" stroke="#a9d69e" stroke-width="2" d="M0 367 H800"/>
+
+				<!-- Driveway -->
+				<path fill="#e6e3dc" d="M486 367 H562 L640 480 H500 Z"/>
+				<path fill="none" stroke="#000000" stroke-opacity="0.1" stroke-width="1.5" d="M489 388 H576 M492 414 H594 M496 444 H615"/>
+
+				<!-- Trees -->
+				<g transform="translate(34 370) scale(1.1)">
+					<path fill="#a98b6d" d="M-3 0 V-14 H3 V0 Z"/>
+					<path fill="#6fb587" d="M0 -84 L18 -50 H9 L24 -24 H13 L28 -10 H-28 L-13 -24 H-24 L-9 -50 H-18 Z"/>
+				</g>
+				<g transform="translate(100 370) scale(1.05)">
+					<path fill="#a98b6d" d="M-4 0 L-2 -42 H2 L4 0 Z"/>
+					<circle cx="0" cy="-62" r="26" fill="#8fcf9a"/>
+					<circle cx="-17" cy="-44" r="18" fill="#8fcf9a"/>
+					<circle cx="17" cy="-44" r="18" fill="#7cc48a"/>
+					<circle cx="8" cy="-68" r="15" fill="#a3dbab"/>
+				</g>
+				<g transform="translate(168 368) scale(0.7)">
+					<path fill="#a98b6d" d="M-3 0 V-14 H3 V0 Z"/>
+					<path fill="#6fb587" d="M0 -84 L18 -50 H9 L24 -24 H13 L28 -10 H-28 L-13 -24 H-24 L-9 -50 H-18 Z"/>
+				</g>
+				<g transform="translate(682 370) scale(1.15)">
+					<path fill="#a98b6d" d="M-4 0 L-2 -42 H2 L4 0 Z"/>
+					<circle cx="0" cy="-62" r="26" fill="#8fcf9a"/>
+					<circle cx="-17" cy="-44" r="18" fill="#8fcf9a"/>
+					<circle cx="17" cy="-44" r="18" fill="#7cc48a"/>
+					<circle cx="8" cy="-68" r="15" fill="#a3dbab"/>
+				</g>
+				<g transform="translate(746 370) scale(1.2)">
+					<path fill="#a98b6d" d="M-3 0 V-14 H3 V0 Z"/>
+					<path fill="#6fb587" d="M0 -84 L18 -50 H9 L24 -24 H13 L28 -10 H-28 L-13 -24 H-24 L-9 -50 H-18 Z"/>
+				</g>
+			</svg>
+			<!-- Cottage. -->
+			<svg x="0" y="34" width="800" height="380" viewBox="0 0 800 380">
+				<defs>
+					<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+						<stop offset="0" stop-color="#e3e6ec"/>
+						<stop offset="0.25" stop-color="#f7f8fa"/>
+						<stop offset="1" stop-color="#eceef2"/>
+					</linearGradient>
+					<linearGradient id="side" x1="0" y1="0" x2="1" y2="0">
+						<stop offset="0" stop-color="#eef0f4"/>
+						<stop offset="1" stop-color="#d9dde5"/>
+					</linearGradient>
+					<linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+						<stop offset="0" stop-color="#4f70ad"/>
+						<stop offset="1" stop-color="#2a3f6b"/>
+					</linearGradient>
+					<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+						<stop offset="0" stop-color="#ffc184"/>
+						<stop offset="1" stop-color="#ff8a45"/>
+					</linearGradient>
+					<linearGradient id="device" x1="0" y1="0" x2="1" y2="0">
+						<stop offset="0" stop-color="#8ba7d3"/>
+						<stop offset="1" stop-color="#5c7aab"/>
+					</linearGradient>
+				</defs>
+
+				<!-- Ground -->
+				<ellipse cx="410" cy="338" rx="212" ry="7" fill="#3f7a4a" fill-opacity="0.15"/>
+
+				<!-- Utility pole -->
+				<path fill="#c3c9d3" d="M609 92 H614 L616 334 H607 Z"/>
+				<path fill="none" stroke="#aab1bd" stroke-width="4" stroke-linecap="round" d="M592 104 H632 M596 120 H628"/>
+				<path fill="none" stroke="#aab1bd" stroke-width="3" stroke-linecap="round" d="M595 101 V96 M607 101 V96 M617 101 V96 M629 101 V96 M599 117 V112 M625 117 V112"/>
+				<path fill="none" stroke="#c3c9d3" stroke-width="1" d="M595 97 Q578 128 546 134 M599 113 Q585 142 562 150"/>
+
+				<!-- Main walls -->
+				<path fill="url(#wall)" d="M258 162 H542 V334 H258 Z"/>
+				<path fill="#d9dde5" d="M258 162 H542 V170 H258 Z"/>
+
+				<!-- Roof -->
+				<path fill="#c4cad4" d="M226 164 H580 L576 172 H230 Z"/>
+				<path fill="#e6e9ee" d="M226 164 L296 80 H512 L580 164 Z"/>
+				<path fill="#ffffff" d="M296 80 H512 L515 84 H293 Z"/>
+
+				<!-- Solar panels -->
+				<path fill="#1f2d4d" d="M253 154 L302 93 H506 L554 154 Z"/>
+				<path fill="url(#panel)" d="M255 152 L302 94 H506 L552 152 Z"/>
+				<path fill="none" stroke="#7f9bd0" stroke-width="0.7" d="M290 108 H518 M267 137 H540 M327 94 L292 152 M378 94 L365 152 M430 94 L440 152 M480 94 L514 152"/>
+				<path fill="none" stroke="#dbe4f6" stroke-width="2" d="M278 123 H529 M353 94 L329 152 M404 94 L403 152 M455 94 L478 152"/>
+				<path fill="#ffffff" fill-opacity="0.22" d="M386 94 H430 L392 152 H350 Z M440 94 H452 L416 152 H404 Z"/>
+
+				<!-- Upper windows -->
+				<path fill="#ffffff" d="M396 178 H430 V226 H396 Z M462 178 H496 V220 H462 Z"/>
+				<path fill="url(#glass)" stroke="#5a6070" stroke-width="2" d="M400 182 H426 V222 H400 Z M466 182 H492 V216 H466 Z"/>
+				<path fill="none" stroke="#c25f2e" stroke-width="2" d="M415 183 V221 M481 183 V215"/>
+
+				<!-- Floor slab -->
+				<path fill="#ffffff" d="M248 238 H470 V245 H248 Z"/>
+				<path fill="#d3d8e0" d="M248 245 H470 V249 H248 Z"/>
+
+				<!-- Entrance door -->
+				<path fill="#ffffff" d="M388 262 H434 V334 H388 Z"/>
+				<path fill="url(#glass)" stroke="#5a6070" stroke-width="2" d="M392 266 H430 V333 H392 Z"/>
+				<path fill="none" stroke="#c25f2e" stroke-width="1" d="M401 267 V332"/>
+				<path fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" d="M421 284 V316"/>
+
+				<!-- Garage -->
+				<path fill="url(#side)" d="M462 232 H576 V334 H462 Z"/>
+				<path fill="#ffffff" d="M456 224 H582 V232 H456 Z"/>
+				<path fill="#c9ced8" d="M462 232 H576 V236 H462 Z"/>
+				<path fill="#cfd4dd" d="M478 262 H562 V334 H478 Z"/>
+				<path fill="#f8f9fb" d="M482 266 H558 V334 H482 Z"/>
+				<path fill="none" stroke="#d5d9e0" stroke-width="1.5" d="M482 280 H558 M482 294 H558 M482 308 H558 M482 322 H558"/>
+
+				<!-- Flagpole on the garage roof, the flag is a button in the page -->
+				<path fill="none" stroke="#8a93a3" stroke-width="3" d="M520 224 V183"/>
+				<circle cx="520" cy="182" r="3" fill="#8a93a3"/>
+
+				<!-- Plants -->
+				<path fill="#8fcf9a" d="M578 334 Q576 320 586 320 Q590 310 598 318 Q606 320 602 334 Z"/>
+				<path fill="#6dbb7c" d="M590 334 Q590 324 598 325 Q605 327 603 334 Z"/>
+
+				<!-- Porch -->
+				<path fill="#e1e4ea" d="M250 334 H452 L458 340 H244 Z"/>
+
+				<!-- Inverter -->
+				<rect x="281" y="231" width="42" height="40" rx="4" fill="url(#device)"/>
+				<rect x="288" y="238" width="28" height="13" rx="2" fill="#2b3a5c"/>
+				<circle cx="302" cy="262" r="3" fill="#3ee6d0"/>
+
+				<!-- Battery stack -->
+				<rect x="281" y="283" width="42" height="49" rx="3" fill="url(#device)"/>
+				<path fill="none" stroke="#dbe4f6" stroke-width="1" d="M282 295 H322 M282 307 H322 M282 319 H322"/>
+				<path fill="none" stroke="#2b3a5c" stroke-width="3" d="M286 287 V291 M286 299 V303 M286 311 V315 M286 323 V327"/>
+				<path fill="#4a5568" d="M284 332 H290 V335 H284 Z M314 332 H320 V335 H314 Z"/>
+
+				<!-- Idle power lines, under the active overlays -->
+				<path fill="none" stroke="#a9b2bf" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt" d="M302 154 V231 M323 244 H348 Q360 244 360 232 V212 Q360 200 372 200 H396 M323 258 H334 Q346 258 346 270 V338 Q346 350 358 350 H600 Q612 350 612 338 V334 M302 271 V283"/>
+			</svg>
+			<!-- Sun. -->
+			<svg x="235" y="76" width="52" height="52" viewBox="-36 -36 72 72">
+				<circle r="34" fill="#ffe9a3" fill-opacity="0.65"/>
+				<circle r="23" fill="#ffd75e"/>
+			</svg>
+			<!-- Clouds. -->
+			<svg x="318" y="72" width="64" height="24" viewBox="-2 -4 96 36" opacity="0.9">
+			<path fill="#ffffff" d="M0 30 Q-2 16 14 16 Q18 0 36 2 Q50 -4 60 12 Q80 8 82 22 Q94 24 92 30 Z"/>
+			</svg>
+			<svg x="510" y="78" width="70" height="26" viewBox="-2 -4 96 36" opacity="0.9">
+			<path fill="#ffffff" d="M0 30 Q-2 16 14 16 Q18 0 36 2 Q50 -4 60 12 Q80 8 82 22 Q94 24 92 30 Z"/>
+			</svg>
+			<svg x="436" y="62" width="40" height="15" viewBox="-2 -4 96 36" opacity="0.9">
+			<path fill="#ffffff" d="M0 30 Q-2 16 14 16 Q18 0 36 2 Q50 -4 60 12 Q80 8 82 22 Q94 24 92 30 Z"/>
+			</svg>
+			<!-- Waving flag. -->
+			<svg x="522" y="218" width="7" height="28" viewBox="0 0 6 24" preserveAspectRatio="none" shape-rendering="crispEdges">
+				<path fill="#ffffff" d="M0 0 H36 V24 H0 Z"/>
+				<path fill="#009246" d="M0 0 H12 V24 H0 Z"/>
+				<path fill="#ce2b37" d="M24 0 H36 V24 H24 Z"/>
+			</svg>
+			<svg x="529" y="217" width="7" height="28" viewBox="6 0 6 24" preserveAspectRatio="none" shape-rendering="crispEdges">
+				<path fill="#ffffff" d="M0 0 H36 V24 H0 Z"/>
+				<path fill="#009246" d="M0 0 H12 V24 H0 Z"/>
+				<path fill="#ce2b37" d="M24 0 H36 V24 H24 Z"/>
+			</svg>
+			<svg x="536" y="216" width="7" height="28" viewBox="12 0 6 24" preserveAspectRatio="none" shape-rendering="crispEdges">
+				<path fill="#ffffff" d="M0 0 H36 V24 H0 Z"/>
+				<path fill="#009246" d="M0 0 H12 V24 H0 Z"/>
+				<path fill="#ce2b37" d="M24 0 H36 V24 H24 Z"/>
+			</svg>
+			<svg x="543" y="218" width="7" height="28" viewBox="18 0 6 24" preserveAspectRatio="none" shape-rendering="crispEdges">
+				<path fill="#ffffff" d="M0 0 H36 V24 H0 Z"/>
+				<path fill="#009246" d="M0 0 H12 V24 H0 Z"/>
+				<path fill="#ce2b37" d="M24 0 H36 V24 H24 Z"/>
+			</svg>
+			<svg x="550" y="221" width="7" height="28" viewBox="24 0 6 24" preserveAspectRatio="none" shape-rendering="crispEdges">
+				<path fill="#ffffff" d="M0 0 H36 V24 H0 Z"/>
+				<path fill="#009246" d="M0 0 H12 V24 H0 Z"/>
+				<path fill="#ce2b37" d="M24 0 H36 V24 H24 Z"/>
+			</svg>
+			<svg x="557" y="221" width="7" height="28" viewBox="30 0 6 24" preserveAspectRatio="none" shape-rendering="crispEdges">
+				<path fill="#ffffff" d="M0 0 H36 V24 H0 Z"/>
+				<path fill="#009246" d="M0 0 H12 V24 H0 Z"/>
+				<path fill="#ce2b37" d="M24 0 H36 V24 H24 Z"/>
+			</svg>
+			<!-- Mascot waving from the driveway. -->
+			<svg x="488" y="314" width="80" height="80" viewBox="96 0 24 24" shape-rendering="crispEdges">
+			<rect x="101" y="12" width="14" height="9" fill="#d77757"/>
+			<rect x="102" y="21" width="1" height="3" fill="#d77757"/>
+			<rect x="104" y="21" width="1" height="3" fill="#d77757"/>
+			<rect x="111" y="21" width="1" height="3" fill="#d77757"/>
+			<rect x="113" y="21" width="1" height="3" fill="#d77757"/>
+			<rect x="99" y="16" width="2" height="2" fill="#d77757"/>
+			<rect x="115" y="13" width="2" height="2" fill="#d77757"/>
+			<rect x="116" y="11" width="1" height="2" fill="#d77757"/>
+			<rect x="104" y="14" width="1" height="2" fill="#2a1c18"/>
+			<rect x="111" y="14" width="1" height="2" fill="#2a1c18"/>
+			</svg>
+		</g>
+	</g>
+</svg>

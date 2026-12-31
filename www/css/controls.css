@@ -8,6 +8,11 @@
 	margin-top: -108px;
 }
 
+/* Without the full screen button the other two keep the bottom of the column. */
+.actions.two-buttons {
+	margin-top: -60px;
+}
+
 .action-button {
 	display: block;
 	width: 56px;

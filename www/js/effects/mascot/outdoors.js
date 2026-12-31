@@ -47,14 +47,17 @@
 		});
 	}
 
-	// Pedal to put something back into an empty battery.
+	// Pedal to put something back into an empty battery, on the lawn past the pole,
+	// where no cable runs.
 	ACTIVITIES.pedal = function () {
-		return [walk(366), once(function () {
-			showFront("trainer", 366, GROUND + 2);
+		var spot = 664;
+
+		return [walk(spot), once(function () {
+			showFront("trainer", spot, GROUND + 2);
 		}), during(110, function (part, age) {
 			mascot.facing = -1;
 			show(Math.floor(age / (part < 0.7 ? 2 : 4)) % 2 ? "bikeA" : "bikeB");
-			emit("\u26a1", 318, GROUND - 56, age);
+			emit("\u26a1", spot - 36, GROUND - 56, age);
 		}), once(function () {
 			tidy();
 		}), play(["sweat"], 24, 1)];

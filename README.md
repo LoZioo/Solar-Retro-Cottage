@@ -68,6 +68,7 @@ The dashboard is in `www/`. There is no build step: `index.html` loads the scrip
 | `js/effects/` | Sky animations, holiday decorations and the mascot. |
 | `css/` | Styles of the readings and controls, with the styles of the effects in `css/effects/`. |
 | `images/` | Graphics. |
+| `manifest.json` | Name and icons for the home screen. |
 
 ## Configure the dashboard
 
@@ -140,6 +141,8 @@ On other tablets, check that `screencap` returns RGBA pixels and the ADB shell i
 ## System bar button
 
 On a recent tablet use Chrome: the dashboard button turns full screen on and off, which also hides the system bar. It was tested with Chrome 101 on a Nexus 7 with Android 7.1.2. The dashboard then runs in a frame (`frame.html`), so it stays in full screen when it reloads by itself or with the refresh button. A reload made with the browser's own controls leaves full screen.
+
+To open the dashboard like an app, choose "Add to Home screen" or "Install app" in the Chrome menu. The icon, the name and the full screen start come from `manifest.json`. Opened from that icon the dashboard is already full screen, so the button is hidden. Over plain HTTP the app does not work offline, and Chrome keeps a bar with the address. To remove the bar, open `chrome://flags/#unsafely-treat-insecure-origin-as-secure` on the device, enter the address of the dashboard such as `http://192.168.1.10:5500`, set it to Enabled, restart Chrome and add the app again. Chrome then treats that address as secure on that device.
 
 The stock browser of Android 4.2 has no full screen, so there the button relies on a small script on the tablet. See [navbar-hider](tools/navbar-hider/README.md) to install it.
 
