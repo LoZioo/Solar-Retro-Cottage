@@ -154,6 +154,35 @@
 
 	dashboard.translate = translate;
 
+	// On a wider screen the readings and the buttons go to its edges, while the scene
+	// stays in the middle. The extra room on each side is in dashboard pixels.
+	function reachEdges(page, side) {
+		var places = [
+			[".reading-solar", "left", 16],
+			[".reading-battery", "left", 16],
+			[".status", "left", 16],
+			[".reading-grid", "right", 16],
+			[".actions", "right", 0]
+		];
+		var settings = byId("settings").style;
+		var i;
+
+		if (side === (dashboard.side || 0)) {
+			return;
+		}
+		dashboard.side = side;
+
+		for (i = 0; i < places.length; i++) {
+			page.querySelector(places[i][0]).style[places[i][1]] = side ? places[i][2] - side + "px" : "";
+		}
+
+		// The veil of the settings covers the sides too, around the same window.
+		settings.left = side ? -side + "px" : "";
+		settings.borderLeft = settings.borderRight = side ? side + "px solid rgba(20, 32, 56, 0.45)" : "";
+		document.documentElement.style.overflow = document.body.style.overflow = side ? "hidden" : "";
+		dashboard.layoutLinks();
+	}
+
 	// The layout is made for the minimum target, 800 x 480, and stays complete down to
 	// 800 x 432. Other screens show it scaled, and backdrop.js paints what it leaves
 	// uncovered. All the 480 rows are kept, where the scene stays clear of the clock;
@@ -163,6 +192,7 @@
 		var page = document.querySelector(".dashboard");
 		var scale = Math.min(window.innerWidth / 800, window.innerHeight / 480);
 		var tight;
+		var side;
 
 		if (scale < 1) {
 			scale = Math.max(scale, Math.min(1, window.innerWidth / 800, window.innerHeight / 432));
@@ -185,7 +215,10 @@
 		// With fewer rows the clock gets smaller, to leave the mascot clear. The target,
 		// 800 wide at full size, keeps its own clock.
 		tight = window.innerHeight / scale < 479 && !(scale === 1 && window.innerWidth === 800);
-		page.className = tight ? "dashboard tight" : "dashboard";
+		side = Math.floor((window.innerWidth / scale - 800) / 2);
+		side = side > 4 ? side : 0;
+		page.className = "dashboard" + (tight ? " tight" : "") + (side ? " wide" : "");
+		reachEdges(page, side);
 
 		dashboard.scale = scale;
 		dashboard.paintBackdrop(scale);

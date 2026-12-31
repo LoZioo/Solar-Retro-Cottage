@@ -47,6 +47,22 @@ p {
 	overflow: hidden;
 }
 
+/* A wider screen: the readings leave the 800 pixels of the scene, see index.js. */
+
+.dashboard.wide,
+.wide .links {
+	overflow: visible;
+}
+
+.wide .actions {
+	position: absolute;
+}
+
+.wide .settings {
+	-webkit-background-clip: padding-box;
+	background-clip: padding-box;
+}
+
 .background {
 	position: absolute;
 	top: 50%;

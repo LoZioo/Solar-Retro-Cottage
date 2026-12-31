@@ -38,7 +38,8 @@
 		var height = window.innerHeight;
 		var box = page.getBoundingClientRect();
 		var fog = /\bfog\b/.test(dashboard.byId("sky").className);
-		var dimmed = /\bopen\b/.test(dashboard.byId("settings").className);
+		// With the readings at the edges the settings veil the sides themselves.
+		var dimmed = !dashboard.side && /\bopen\b/.test(dashboard.byId("settings").className);
 		var key;
 		var picture;
 		var drive;
