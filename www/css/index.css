@@ -54,6 +54,19 @@ p {
 	margin-top: -240px;
 }
 
+/* What a screen of another shape leaves uncovered, painted by backdrop.js. */
+
+.backdrop {
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: -1;
+}
+
+.loading .backdrop {
+	visibility: hidden;
+}
+
 /* The sun, the moon and the hills, in the coordinates of the background. */
 
 .sky-light,
@@ -184,6 +197,17 @@ p {
 		font-size: 2.75rem;
 		line-height: 44px;
 	}
+}
+
+/* Other screens with fewer than 480 rows, see index.js. */
+.tight .reading-clock .label {
+	font-size: 0.9375rem;
+	line-height: 16px;
+}
+
+.tight .reading-clock .value {
+	font-size: 2.25rem;
+	line-height: 36px;
 }
 
 .label {

@@ -85,16 +85,17 @@
 		// The feeder stands on the lawn, below the ground line.
 		var low = mascot.FEEDER.y;
 
-		return [walk(at + 34), jump(at + 34, low + 4), play(["waterA", "waterB"], 20, 3), once(function () {
+		// The mascot keeps to the left of the feeder: the clock is on its right.
+		return [walk(at - 34), jump(at - 34, low + 4), play(["waterA", "waterB"], 20, 3), once(function () {
 			mascot.save("fed", mascot.today());
 			mascot.showFeeder();
-		}), walk(at + 90), during(70, function (part, age) {
+		}), walk(at - 80), during(70, function (part, age) {
 			var way = Math.min(1, part * 3);
 
 			// Two birds come down and peck.
 			showFriend(age % 8 < 4 ? "birdA" : "birdB", at - 140 + 130 * way, 60 + (low - 72) * way);
 			showFront(age % 10 < 5 ? "birdB" : "birdA", at + 160 - 146 * way, 70 + (low - 84) * way, true);
-			mascot.facing = -1;
+			mascot.facing = 1;
 			show(Math.floor(age / 10) % 2 ? "blink" : "stand");
 		}), during(20, function (part, age) {
 			showFriend(age % 2 ? "birdA" : "birdB", at - 10 - 200 * part, low - 12 - 300 * part, true);

@@ -154,38 +154,41 @@
 
 	dashboard.translate = translate;
 
-	// The layout is the one of the minimum target, 800 x 480. A larger screen shows it
-	// scaled up; on the target itself nothing changes.
+	// The layout is made for the minimum target, 800 x 480, and stays complete down to
+	// 800 x 432. Other screens show it scaled, and backdrop.js paints what it leaves
+	// uncovered. All the 480 rows are kept, where the scene stays clear of the clock;
+	// only a screen too small for them at full size gives some up to stay readable. On
+	// the target itself nothing changes.
 	function fitScreen() {
 		var page = document.querySelector(".dashboard");
 		var scale = Math.min(window.innerWidth / 800, window.innerHeight / 480);
-		var backdrop;
+		var tight;
 
-		if (scale <= 1) {
-			if (dashboard.scale > 1) {
+		if (scale < 1) {
+			scale = Math.max(scale, Math.min(1, window.innerWidth / 800, window.innerHeight / 432));
+		}
+
+		if (scale === 1) {
+			if (dashboard.scale && dashboard.scale !== 1) {
 				page.removeAttribute("style");
 			}
-			dashboard.scale = 1;
-			return;
+		} else {
+			page.style.position = "absolute";
+			page.style.top = "0";
+			page.style.left = (window.innerWidth - 800 * scale) / 2 + "px";
+			page.style.margin = "0";
+			page.style.height = window.innerHeight / scale + "px";
+			page.style.webkitTransformOrigin = page.style.transformOrigin = "0 0";
+			page.style.webkitTransform = page.style.transform = "scale(" + scale + ")";
 		}
+
+		// With fewer rows the clock gets smaller, to leave the mascot clear. The target,
+		// 800 wide at full size, keeps its own clock.
+		tight = window.innerHeight / scale < 479 && !(scale === 1 && window.innerWidth === 800);
+		page.className = tight ? "dashboard tight" : "dashboard";
 
 		dashboard.scale = scale;
-		page.style.position = "absolute";
-		page.style.top = "0";
-		page.style.left = (window.innerWidth - 800 * scale) / 2 + "px";
-		page.style.margin = "0";
-		page.style.height = window.innerHeight / scale + "px";
-		page.style.webkitTransformOrigin = page.style.transformOrigin = "0 0";
-		page.style.webkitTransform = page.style.transform = "scale(" + scale + ")";
-
-		// A taller screen leaves a strip above and below the background: fill it with
-		// the same picture, enlarged to cover it.
-		backdrop = "url(\"" + byId("background").src + "\")";
-		if (page.style.backgroundImage !== backdrop) {
-			page.style.backgroundImage = backdrop;
-			page.style.backgroundSize = "cover";
-			page.style.backgroundPosition = "center";
-		}
+		dashboard.paintBackdrop(scale);
 	}
 
 	byId("language-button").addEventListener("click", function () {
@@ -259,6 +262,11 @@
 
 	fitScreen();
 	dashboard.layoutLinks();
+	// A new background or an opened window changes what is around the dashboard.
+	byId("background").addEventListener("load", fitScreen, false);
+	document.addEventListener("click", function () {
+		window.setTimeout(fitScreen, 0);
+	}, false);
 	window.setInterval(function () {
 		tick();
 		// The background changes with the time of day and the weather.
@@ -267,6 +275,7 @@
 	// The images of the theme, requested above, are loaded by now.
 	window.addEventListener("load", function () {
 		document.documentElement.className = "";
+		fitScreen();
 
 		// Ask for the token after the page is on screen.
 		window.setTimeout(function () {

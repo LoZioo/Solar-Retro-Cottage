@@ -198,13 +198,13 @@ body.theme-night [data-sky="storm"] .cloud {
 .sky.wind .sky-fall {
 	display: block;
 	top: -200px;
-	height: 680px;
+	bottom: 0;
+	height: auto;
 }
 
 .sky.rain .sky-fall {
 	top: -400px;
 	width: 1000px;
-	height: 880px;
 	background-image: url(../../images/effects/rain.svg);
 	-webkit-animation: slant 1.4s linear infinite;
 	animation: slant 1.4s linear infinite;
@@ -226,7 +226,6 @@ body.theme-night [data-sky="storm"] .cloud {
 	top: 0;
 	left: -200px;
 	width: 1000px;
-	height: 100%;
 	background-image: url(../../images/effects/wind.svg);
 	-webkit-animation: drift 2.5s linear infinite;
 	animation: drift 2.5s linear infinite;
