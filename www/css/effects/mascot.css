@@ -73,7 +73,8 @@
 .flag-slice {
 	position: absolute;
 	top: 20px;
-	width: 7px;
+	/* One pixel under the next slice: a scaled screen would show seams. */
+	width: 8px;
 	height: 28px;
 	background-repeat: no-repeat;
 	-webkit-background-size: 42px 28px;
